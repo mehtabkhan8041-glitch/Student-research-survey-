@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Research Survey</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Arial, sans-serif; background: #f2f6fc;
+    color: #203047; line-height: 1.5;
+  }
+  header {
+    background: #174ea6; color: white; text-align: center;
+    padding: 28px 16px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 27px; }
+  header p { margin: 0; }
+  main { max-width: 760px; margin: 24px auto; padding: 0 14px; }
+  .card {
+    background: white; padding: 22px; margin-bottom: 18px;
+    border-radius: 14px; box-shadow: 0 3px 14px rgba(20,50,90,.08);
+  }
+  h2 { margin-top: 0; color: #174ea6; }
+  label { display: block; font-weight: bold; margin: 15px 0 6px; }
+  input, select {
+    width: 100%; padding: 12px; border: 1px solid #bdc9d8;
+    border-radius: 8px; font-size: 16px; background: white;
+  }
+  .note { color: #52657b; font-size: 14px; }
+  button {
+    border: 0; border-radius: 8px; padding: 12px 17px;
+    font-size: 16px; font-weight: bold; cursor: pointer; margin: 8px 6px 0 0;
+  }
+  .primary { background: #174ea6; color: white; width: 100%; margin-top: 20px; }
+  .secondary { background: #e5eefb; color: #174ea6; }
+  .danger { background: #fde8e7; color: #a12622; }
+  #message { font-weight: bold; margin-top: 12px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; }
+  th, td { border-bottom: 1px solid #e0e7ef; padding: 10px; text-align: left; }
+  th { background: #edf3fc; }
+  footer { text-align: center; color: #66788a; padding: 20px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Student Research Survey</h1>
+  <p>A short survey about student learning habits</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>About this survey</h2>
+    <p>This student research survey collects general information about study habits and learning preferences for an educational project.</p>
+    <p class="note">Participation is voluntary. Do not enter your name or other private information. Responses are stored in this browser on this device. They are not automatically sent to a teacher or online server.</p>
+  </section>
+
+  <section class="card">
+    <h2>Survey questionnaire</h2>
+    <form id="surveyForm">
+      <label for="age">1. What is your age group?</label>
+      <select id="age" required>
+        <option value="">Choose one</option>
+        <option>Under 18</option>
+        <option>18–20</option>
+        <option>21–25</option>
+        <option>26–30</option>
+        <option>Over 30</option>
+      </select>
+
+      <label for="studyHours">2. How many hours do you study each day?</label>
+      <select id="studyHours" required>
+        <option value="">Choose one</option>
+        <option>Less than 1 hour</option>
+        <option>1–2 hours</option>
+        <option>3–4 hours</option>
+        <option>5 or more hours</option>
+      </select>
+
+      <label for="learning">3. Which learning method do you prefer?</label>
+      <select id="learning" required>
+        <option value="">Choose one</option>
+        <option>Online learning</option>
+        <option>Classroom learning</option>
+        <option>Both equally</option>
+      </select>
+
+      <label for="device">4. Which device do you usually use for studying?</label>
+      <select id="device" required>
+        <option value="">Choose one</option>
+        <option>Mobile phone</option>
+        <option>Laptop or desktop</option>
+        <option>Tablet</option>
+        <option>Other</option>
+      </select>
+
+      <label for="satisfaction">5. How satisfied are you with your learning experience?</label>
+      <select id="satisfaction" required>
+        <option value="">Choose one</option>
+        <option>Very satisfied</option>
+        <option>Satisfied</option>
+        <option>Neutral</option>
+        <option>Dissatisfied</option>
+        <option>Very dissatisfied</option>
+      </select>
+
+      <button class="primary" type="submit">Submit my answers</button>
+      <p id="message" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Research dataset</h2>
+    <p class="note">Responses submitted on this device appear below. Export the dataset as a CSV file to open it in a spreadsheet.</p>
+    <p><strong>Total responses: <span id="total">0</span></strong></p>
+    <button class="secondary" type="button" id="exportBtn">Download dataset (CSV)</button>
+    <button class="danger" type="button" id="clearBtn">Clear saved responses</button>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Age group</th><th>Study time</th><th>Learning method</th><th>Device</th><th>Satisfaction</th></tr>
+        </thead>
+        <tbody id="responseRows">
+          <tr><td colspan="6">No responses yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>Portfolio Project #3 | Student Research Survey</footer>
+
+<script>
+  const STORAGE_KEY = "studentResearchSurveyResponses";
+  const form = document.getElementById("surveyForm");
+  const message = document.getElementById("message");
+
+  function getResponses() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function showResponses() {
+    const responses = getResponses();
+    document.getElementById("total").textContent = responses.length;
+    const tbody = document.getElementById("responseRows");
+    tbody.innerHTML = "";
+
+    if (responses.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6">No responses yet.</td></tr>';
+      return;
+    }
+
+    responses.forEach((item, index) => {
+      const row = document.createElement("tr");
+      [index + 1, item.age, item.studyHours, item.learning, item.device, item.satisfaction]
+        .forEach(value => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+      tbody.appendChild(row);
+    });
+  }
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const response = {
+      age: document.getElementById("age").value,
+      studyHours: document.getElementById("studyHours").value,
+      learning: document.getElementById("learning").value,
+      device: document.getElementById("device").value,
+      satisfaction: document.getElementById("satisfaction").value
+    };
+
+    const responses = getResponses();
+    responses.push(response);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+
+    form.reset();
+    message.textContent = "Thank you! Your response has been saved on this device.";
+    showResponses();
+  });
+
+  document.getElementById("exportBtn").addEventListener("click", function() {
+    const responses = getResponses();
+    if (responses.length === 0) {
+      message.textContent = "There are no responses to download yet.";
+      return;
+    }
+
+    const headers = ["Age group", "Study time", "Learning method", "Device", "Satisfaction"];
+    const rows = responses.map(item => [
+      item.age, item.studyHours, item.learning, item.device, item.satisfaction
+    ]);
+    const csvCell = value => '"' + String(value).replace(/"/g, '""') + '"';
+    const csv = [headers, ...rows].map(row => row.map(csvCell).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "student_research_survey_dataset.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function() {
+    if (confirm("Are you sure you want to delete all responses saved in this browser?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      message.textContent = "Saved responses have been cleared.";
+      showResponses();
+    }
+  });
+
+  showResponses();
+</script>
+</body>
+</html>
