@@ -1,45 +1,35 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Research Survey</title>
+<title>Student Research Survey - Khan Mehtab Alam</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: Arial, sans-serif; background: #f2f6fc;
-    color: #203047; line-height: 1.5;
-  }
-  header {
-    background: #174ea6; color: white; text-align: center;
-    padding: 28px 16px;
-  }
+    * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #f2f6fc; color: #203047; line-height: 1.5; }
+  header { background: #174ea6; color: white; text-align: center; padding: 28px 16px; }
   header h1 { margin: 0 0 8px; font-size: 27px; }
   header p { margin: 0; }
   main { max-width: 760px; margin: 24px auto; padding: 0 14px; }
-  .card {
-    background: white; padding: 22px; margin-bottom: 18px;
-    border-radius: 14px; box-shadow: 0 3px 14px rgba(20,50,90,.08);
-  }
+  .card { background: white; padding: 22px; margin-bottom: 18px; border-radius: 14px; box-shadow: 0 3px 14px rgba(20,50,90,.08); }
   h2 { margin-top: 0; color: #174ea6; }
   label { display: block; font-weight: bold; margin: 15px 0 6px; }
-  input, select {
-    width: 100%; padding: 12px; border: 1px solid #bdc9d8;
-    border-radius: 8px; font-size: 16px; background: white;
-  }
+  input, select { width: 100%; padding: 12px; border: 1px solid #bdc9d8; border-radius: 8px; font-size: 16px; background: white; }
   .note { color: #52657b; font-size: 14px; }
-  button {
-    border: 0; border-radius: 8px; padding: 12px 17px;
-    font-size: 16px; font-weight: bold; cursor: pointer; margin: 8px 6px 0 0;
-  }
+  button { border: 0; border-radius: 8px; padding: 12px 17px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 8px 6px 0 0; }
   .primary { background: #174ea6; color: white; width: 100%; margin-top: 20px; }
   .secondary { background: #e5eefb; color: #174ea6; }
   .danger { background: #fde8e7; color: #a12622; }
-  #message { font-weight: bold; margin-top: 12px; }
+  #message { font-weight: bold; margin-top: 12px; color: green; }
   .table-wrap { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; min-width: 560px; }
+  table { border-collapse: collapse; width: 100%; min-width: 680px; }
   th, td { border-bottom: 1px solid #e0e7ef; padding: 10px; text-align: left; }
   th { background: #edf3fc; }
+  .bar-row { margin: 10px 0; }
+  .bar-label { font-weight: bold; font-size: 14px; }
+  .bar { background: #e5eefb; border-radius: 8px; overflow: hidden; height: 24px; margin-top: 4px; }
+  .bar-fill { background: #174ea6; height: 100%; color: white; font-size: 13px; line-height: 24px; padding-left: 8px; min-width: 35px; }
   footer { text-align: center; color: #66788a; padding: 20px; font-size: 13px; }
 </style>
 </head>
@@ -47,6 +37,7 @@
 <header>
   <h1>Student Research Survey</h1>
   <p>A short survey about student learning habits</p>
+  <p style="font-size:14px; margin-top:8px;">Portfolio Project #3 | By Khan Mehtab Alam</p>
 </header>
 
 <main>
@@ -59,7 +50,15 @@
   <section class="card">
     <h2>Survey questionnaire</h2>
     <form id="surveyForm">
-      <label for="age">1. What is your age group?</label>
+      <label for="gender">1. What is your gender?</label>
+      <select id="gender" required>
+        <option value="">Choose one</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Prefer not to say</option>
+      </select>
+
+      <label for="age">2. What is your age group?</label>
       <select id="age" required>
         <option value="">Choose one</option>
         <option>Under 18</option>
@@ -69,7 +68,7 @@
         <option>Over 30</option>
       </select>
 
-      <label for="studyHours">2. How many hours do you study each day?</label>
+      <label for="studyHours">3. How many hours do you study each day?</label>
       <select id="studyHours" required>
         <option value="">Choose one</option>
         <option>Less than 1 hour</option>
@@ -78,7 +77,7 @@
         <option>5 or more hours</option>
       </select>
 
-      <label for="learning">3. Which learning method do you prefer?</label>
+      <label for="learning">4. Which learning method do you prefer?</label>
       <select id="learning" required>
         <option value="">Choose one</option>
         <option>Online learning</option>
@@ -86,7 +85,7 @@
         <option>Both equally</option>
       </select>
 
-      <label for="device">4. Which device do you usually use for studying?</label>
+      <label for="device">5. Which device do you usually use for studying?</label>
       <select id="device" required>
         <option value="">Choose one</option>
         <option>Mobile phone</option>
@@ -95,7 +94,7 @@
         <option>Other</option>
       </select>
 
-      <label for="satisfaction">5. How satisfied are you with your learning experience?</label>
+      <label for="satisfaction">6. How satisfied are you with your learning experience?</label>
       <select id="satisfaction" required>
         <option value="">Choose one</option>
         <option>Very satisfied</option>
@@ -111,6 +110,12 @@
   </section>
 
   <section class="card">
+    <h2>Results Chart - Learning Method</h2>
+    <p class="note">This chart updates automatically from your dataset.</p>
+    <div id="chart"></div>
+  </section>
+
+  <section class="card">
     <h2>Research dataset</h2>
     <p class="note">Responses submitted on this device appear below. Export the dataset as a CSV file to open it in a spreadsheet.</p>
     <p><strong>Total responses: <span id="total">0</span></strong></p>
@@ -119,17 +124,17 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>#</th><th>Age group</th><th>Study time</th><th>Learning method</th><th>Device</th><th>Satisfaction</th></tr>
+          <tr><th>#</th><th>Gender</th><th>Age group</th><th>Study time</th><th>Learning method</th><th>Device</th><th>Satisfaction</th><th>Date</th></tr>
         </thead>
         <tbody id="responseRows">
-          <tr><td colspan="6">No responses yet.</td></tr>
+          <tr><td colspan="8">No responses yet.</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 </main>
 
-<footer>Portfolio Project #3 | Student Research Survey</footer>
+<footer>Portfolio Project #3 | Student Research Survey | Khan Mehtab Alam</footer>
 
 <script>
   const STORAGE_KEY = "studentResearchSurveyResponses";
@@ -137,11 +142,8 @@
   const message = document.getElementById("message");
 
   function getResponses() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch (error) {
-      return [];
-    }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch (error) { return []; }
   }
 
   function showResponses() {
@@ -149,15 +151,14 @@
     document.getElementById("total").textContent = responses.length;
     const tbody = document.getElementById("responseRows");
     tbody.innerHTML = "";
-
     if (responses.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6">No responses yet.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8">No responses yet.</td></tr>';
+      showChart(responses);
       return;
     }
-
     responses.forEach((item, index) => {
       const row = document.createElement("tr");
-      [index + 1, item.age, item.studyHours, item.learning, item.device, item.satisfaction]
+      [index + 1, item.gender, item.age, item.studyHours, item.learning, item.device, item.satisfaction, item.date]
         .forEach(value => {
           const cell = document.createElement("td");
           cell.textContent = value;
@@ -165,23 +166,36 @@
         });
       tbody.appendChild(row);
     });
+    showChart(responses);
+  }
+
+  function showChart(responses) {
+    const chartDiv = document.getElementById("chart");
+    if (responses.length === 0) { chartDiv.innerHTML = "<p class='note'>No data yet. Submit a response to see the chart.</p>"; return; }
+    const counts = {};
+    responses.forEach(r => { counts[r.learning] = (counts[r.learning] || 0) + 1; });
+    let html = "";
+    for (let key in counts) {
+      let percent = Math.round((counts[key] / responses.length) * 100);
+      html += `<div class="bar-row"><div class="bar-label">${key} - ${counts[key]} (${percent}%)</div><div class="bar"><div class="bar-fill" style="width:${percent}%">${percent}%</div></div></div>`;
+    }
+    chartDiv.innerHTML = html;
   }
 
   form.addEventListener("submit", function(event) {
     event.preventDefault();
-
     const response = {
+      gender: document.getElementById("gender").value,
       age: document.getElementById("age").value,
       studyHours: document.getElementById("studyHours").value,
       learning: document.getElementById("learning").value,
       device: document.getElementById("device").value,
-      satisfaction: document.getElementById("satisfaction").value
+      satisfaction: document.getElementById("satisfaction").value,
+      date: new Date().toLocaleString()
     };
-
     const responses = getResponses();
     responses.push(response);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
-
     form.reset();
     message.textContent = "Thank you! Your response has been saved on this device.";
     showResponses();
@@ -189,15 +203,9 @@
 
   document.getElementById("exportBtn").addEventListener("click", function() {
     const responses = getResponses();
-    if (responses.length === 0) {
-      message.textContent = "There are no responses to download yet.";
-      return;
-    }
-
-    const headers = ["Age group", "Study time", "Learning method", "Device", "Satisfaction"];
-    const rows = responses.map(item => [
-      item.age, item.studyHours, item.learning, item.device, item.satisfaction
-    ]);
+    if (responses.length === 0) { message.textContent = "There are no responses to download yet."; return; }
+    const headers = ["Gender","Age group","Study time","Learning method","Device","Satisfaction","Date"];
+    const rows = responses.map(item => [item.gender, item.age, item.studyHours, item.learning, item.device, item.satisfaction, item.date]);
     const csvCell = value => '"' + String(value).replace(/"/g, '""') + '"';
     const csv = [headers, ...rows].map(row => row.map(csvCell).join(",")).join("\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
